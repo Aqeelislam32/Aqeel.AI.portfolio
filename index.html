@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Aqeel — AI & ML Engineer</title>
+<meta name="description" content="Portfolio of Muhammad Aqeel — AI Engineer & Machine Learning Engineer. Building intelligent systems with AI, ML, Deep Learning, NLP, RAG and Computer Vision." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg-2:#10101a;
+  --text:#e7e9f3;
+  --muted:#9aa1b8;
+  --blue:#00d4ff;
+  --purple:#7b2ff7;
+  --grad:linear-gradient(135deg,#00d4ff 0%,#7b2ff7 100%);
+  --grad-soft:linear-gradient(135deg,rgba(0,212,255,.15),rgba(123,47,247,.15));
+  --glass:rgba(255,255,255,.04);
+  --glass-border:rgba(255,255,255,.08);
+  --shadow-glow:0 0 40px rgba(0,212,255,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.2}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0f}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
+
+/* Background orbs + particles */
+.bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 18s ease-in-out infinite}
+.orb.o1{width:480px;height:480px;background:#00d4ff;top:-120px;left:-120px}
+.orb.o2{width:560px;height:560px;background:#7b2ff7;bottom:-160px;right:-160px;animation-delay:-6s}
+.orb.o3{width:340px;height:340px;background:#00d4ff;top:40%;left:55%;opacity:.25;animation-delay:-12s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(40px,-30px) scale(1.08)}
+}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* Container */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Navbar */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .3s ease;padding:18px 0}
+.nav.scrolled{background:rgba(10,10,15,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-border);padding:12px 0}
+.nav-wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-size:14.5px;color:var(--muted);font-weight:500;position:relative;transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--grad);border-radius:2px}
+.burger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:14.5px;cursor:pointer;transition:all .25s ease;border:none;font-family:inherit}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(0,212,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(123,47,247,.4)}
+.btn-ghost{background:var(--glass);color:#fff;border:1px solid var(--glass-border);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--blue);box-shadow:var(--shadow-glow);transform:translateY(-2px)}
+
+/* Sections */
+section{padding:100px 0;position:relative}
+.section-title{font-size:42px;text-align:center;margin-bottom:14px}
+.section-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 60px}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;padding-bottom:60px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.hero h1{font-size:64px;letter-spacing:-1.5px;margin-bottom:18px}
+.hero h1 .wave{display:inline-block;animation:wave 2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
+.type-line{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:20px;min-height:42px}
+.type-line .typed{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:4px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.bio{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+.hero-visual{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.neural{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,.18),transparent 60%)}
+.ring{position:absolute;border:1px solid var(--glass-border);border-radius:50%;animation:spin 24s linear infinite}
+.ring.r1{inset:0}
+.ring.r2{inset:12%;animation-duration:18s;animation-direction:reverse;border-color:rgba(123,47,247,.3)}
+.ring.r3{inset:24%;animation-duration:14s;border-color:rgba(0,212,255,.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tech-bubble{position:absolute;width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px);box-shadow:var(--shadow-glow);animation:bob 5s ease-in-out infinite}
+.tech-bubble.t1{top:5%;left:20%;color:#3776ab}
+.tech-bubble.t2{top:15%;right:8%;color:#ee4c2c;animation-delay:-1s}
+.tech-bubble.t3{bottom:18%;left:5%;color:#ff9d00;animation-delay:-2s}
+.tech-bubble.t4{bottom:8%;right:20%;color:#00d4ff;animation-delay:-3s}
+.tech-bubble.t5{top:48%;left:-5%;color:#7b2ff7;animation-delay:-4s}
+.tech-bubble.t6{top:48%;right:-5%;color:#fff;animation-delay:-1.5s}
+.core{width:220px;height:220px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;box-shadow:0 0 80px rgba(0,212,255,.5);animation:pulse 3s ease-in-out infinite;overflow:hidden;z-index:5}
+.core img{width:100%;height:100%;object-fit:cover}
+@keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(0,212,255,.4)}50%{box-shadow:0 0 100px rgba(123,47,247,.6)}}
+
+/* Glass card base */
+.glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;backdrop-filter:blur(14px);transition:all .3s ease}
+.glass:hover{border-color:rgba(0,212,255,.4);box-shadow:var(--shadow-glow);transform:translateY(-4px)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}
+.about-card{padding:32px;text-align:center}
+.avatar{width:180px;height:180px;border-radius:50%;margin:0 auto 20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 60px rgba(123,47,247,.4);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about-card h3{font-size:22px;margin-bottom:6px}
+.about-card .role{color:var(--blue);font-size:14px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.stat{padding:18px 10px;border-radius:14px;background:var(--grad-soft);border:1px solid var(--glass-border)}
+.stat .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.about-text h2{font-size:36px;margin-bottom:20px}
+.about-text p{color:var(--muted);margin-bottom:16px}
+
+/* Experience timeline */
+.timeline{position:relative;max-width:980px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--grad);transform:translateX(-50%);box-shadow:0 0 12px var(--blue)}
+.tl-item{position:relative;width:50%;padding:20px 40px}
+.tl-item:nth-child(odd){left:0;text-align:right}
+.tl-item:nth-child(even){left:50%}
+.tl-dot{position:absolute;top:36px;width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:0 0 16px var(--blue);z-index:2}
+.tl-item:nth-child(odd) .tl-dot{right:-9px}
+.tl-item:nth-child(even) .tl-dot{left:-9px}
+.tl-card{padding:24px;border-radius:18px}
+.tl-card h3{font-size:20px;margin-bottom:6px}
+.tl-card .meta{color:var(--blue);font-size:14px;margin-bottom:14px;font-weight:500}
+.tl-card ul{list-style:none;color:var(--muted);font-size:14.5px}
+.tl-card ul li{padding:4px 0;position:relative;padding-left:18px;text-align:left}
+.tl-card ul li::before{content:"▸";position:absolute;left:0;color:var(--blue)}
+.tl-card .cert-link{display:inline-block;margin-top:12px;font-size:13px;color:var(--blue)}
+.tl-card .cert-link:hover{text-decoration:underline}
+
+/* Projects */
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.chip{padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:500;border:1px solid var(--glass-border);background:var(--glass);color:var(--muted);cursor:pointer;transition:all .25s}
+.chip:hover{color:#fff;border-color:var(--blue)}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pcard{display:flex;flex-direction:column;overflow:hidden;border-radius:20px}
+.pmedia{aspect-ratio:16/10;background:#000;position:relative;overflow:hidden}
+.slider-track{display:flex;transition:transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);height:100%}
+.slider-track img{width:100%;height:100%;flex-shrink:0;object-fit:cover}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);border:none;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:all 0.2s;opacity:0}
+.pmedia:hover .slider-btn{opacity:1}
+.slider-btn:hover{background:var(--grad);transform:translateY(-50%) scale(1.1)}
+.slider-btn.prev{left:10px}
+.slider-btn.next{right:10px}
+.pmedia iframe{width:100%;height:100%;border:none;display:block}
+.pmedia video{width:100%;height:100%;object-fit:cover;display:block}
+.pbody{padding:22px;display:flex;flex-direction:column;flex:1;gap:12px}
+.pbody .badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:999px;background:var(--grad-soft);color:var(--blue);font-weight:600;align-self:flex-start;border:1px solid rgba(0,212,255,.2)}
+.pbody h3{font-size:18px}
+.pbody p{color:var(--muted);font-size:14px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);color:#cdd2e6;border:1px solid var(--glass-border)}
+.pactions{display:flex;gap:8px;padding:0 22px 22px}
+.pactions a{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:13px;font-weight:600;transition:all .25s}
+.pactions .demo{background:var(--grad);color:#fff}
+.pactions .demo:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,212,255,.3)}
+.pactions .repo{background:var(--glass);border:1px solid var(--glass-border);color:#fff}
+.pactions .repo:hover{border-color:var(--purple)}
+
+/* Skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.skill-card{padding:28px}
+.skill-card h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.skill-card h3 .ico{width:38px;height:38px;border-radius:10px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--blue)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);font-size:13px;color:#d9ddee;transition:all .25s}
+.pill:hover{background:var(--grad);border-color:transparent;color:#fff;transform:translateY(-2px)}
+
+/* Certifications */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cert{padding:26px;text-align:center}
+.cert .cico{width:64px;height:64px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;margin:0 auto 16px;box-shadow:0 8px 24px rgba(123,47,247,.3)}
+.cert h3{font-size:16px;margin-bottom:6px}
+.cert .issuer{font-size:13px;color:var(--muted);margin-bottom:16px}
+.cert .view{display:inline-block;font-size:13px;color:var(--blue);font-weight:600}
+.cert .view:hover{text-decoration:underline}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
+.cinfo{display:flex;flex-direction:column;gap:14px}
+.cinfo a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:14px}
+.cinfo .cico{width:46px;height:46px;border-radius:12px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:18px;flex-shrink:0}
+.cinfo .cmeta{display:flex;flex-direction:column}
+.cinfo .cmeta .lbl{font-size:12px;color:var(--muted)}
+.cinfo .cmeta .val{font-size:14.5px;font-weight:500;color:#fff;word-break:break-all}
+.form{padding:30px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);color:#fff;font-family:inherit;font-size:14px;transition:all .25s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+.field textarea{min-height:120px}
+
+/* Toast */
+.toast{position:fixed;bottom:30px;right:30px;padding:14px 22px;border-radius:12px;background:var(--grad);color:#fff;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.4);transform:translateY(120%);transition:transform .35s ease;z-index:1000}
+.toast.show{transform:translateY(0)}
+
+/* Footer */
+footer{padding:40px 0;border-top:1px solid var(--glass-border);text-align:center}
+.foot-social{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.foot-social a{width:42px;height:42px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;transition:all .25s}
+.foot-social a:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+.copyright{color:var(--muted);font-size:13.5px}
+
+/* Back to top */
+.totop{position:fixed;bottom:30px;left:30px;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-size:18px;box-shadow:0 8px 24px rgba(0,212,255,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:99}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-4px)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero h1{font-size:50px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .projects{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  section{padding:70px 0}
+  .nav-links{position:fixed;top:64px;right:0;left:0;flex-direction:column;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);padding:24px;gap:18px;border-bottom:1px solid var(--glass-border);transform:translateY(-150%);transition:transform .3s}
+  .nav-links.open{transform:translateY(0)}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{max-width:340px;margin:0 auto;width:100%}
+  .hero h1{font-size:40px}
+  .type-line{font-size:22px}
+  .section-title{font-size:32px}
+  .projects,.skill-grid,.certs{grid-template-columns:1fr}
+  .timeline::before{left:18px}
+  .tl-item{width:100%;left:0!important;text-align:left!important;padding:14px 0 14px 50px}
+  .tl-item .tl-dot{left:9px!important;right:auto!important}
+  .tl-item:nth-child(odd) .tl-card ul li{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+<canvas id="particles"></canvas>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">Aqeel.ai</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <h1>Hi, I'm Muhammad Aqeel <span class="wave">👋</span></h1>
+      <div class="type-line"><span class="typed" id="typed"></span><span class="cursor"></span></div>
+      <p class="bio">BSCS Graduate passionate about building intelligent, real-world AI applications from computer vision to NLP and beyond.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="https://drive.google.com/file/d/1HnI85ht_u3Cgjhl5M6iU9_K8E1UFevko/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-download"></i> Download CV</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="neural"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="core"><img src="Photo/Muhammad Aqeel.png" alt="Muhammad Aqeel"></div>
+      <div class="tech-bubble t1"><i class="fa-brands fa-python"></i></div>
+      <div class="tech-bubble t2"><i class="fa-solid fa-fire"></i></div>
+      <div class="tech-bubble t3"><i class="fa-solid fa-bolt"></i></div>
+      <div class="tech-bubble t4"><i class="fa-solid fa-eye"></i></div>
+      <div class="tech-bubble t5"><i class="fa-solid fa-comments"></i></div>
+      <div class="tech-bubble t6"><i class="fa-solid fa-network-wired"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title reveal">About <span>Me</span></h2>
+    <p class="section-sub reveal">Bridging the gap between cutting-edge AI research and real-world business impact.</p>
+    <div class="about-grid">
+      <div class="glass about-card reveal">
+        <!-- ADD: Replace avatar initials with your photo if desired -->
+        <div class="avatar"><img src="Photo/Muhammad Aqeel.png" alt="Muhammad Aqeel"></div>
+        <h3>Muhammad Aqeel</h3>
+        <div class="role">AI & ML Engineer</div>
+        <div class="stats">
+          <div class="stat"><div class="num" data-count="11">0</div><div class="lbl">Projects</div></div>
+          <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Internships</div></div>
+          <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">Certifications</div></div>
+          <div class="stat"><div class="num" data-count="10">0</div><div class="lbl">Technologies</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <h2>Turning ideas into <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">intelligent systems</span></h2>
+        <p>I'm <strong>Muhammad Aqeel</strong>, a BSCS graduate with a deep passion for Artificial Intelligence and Machine Learning. My journey in AI began during my undergraduate studies and has since evolved into hands-on professional experience designing and deploying real-world intelligent systems.</p>
+        <p>I specialize in building end-to-end AI applications spanning data preprocessing, model training, and production deployment using modern frameworks and tools. My work spans diverse and impactful domains, including <strong>Computer Vision, Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), and Generative AI</strong>.</p>
+        <p>Whether collaborating with cross-functional teams or independently architecting intelligent systems, I bring both technical depth and a problem-solving mindset to every challenge I take on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title reveal">My <span>Experience</span></h2>
+    <p class="section-sub reveal">A timeline of training, internships and growth.</p>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="glass tl-card">
+          <h3>🏢 Artificial Intelligence Intern</h3>
+          <div class="meta">Diginatives · Oct 2025 – Apr 2026</div>
+          <ul>
+            <li>Worked on Machine Learning and AI-based application development</li>
+            <li>Performed data preprocessing, feature engineering, and model evaluation</li>
+            <li>Developed and tested AI-powered solutions for real-world business problems</li>
+            <li>Integrated AI functionalities into applications using Python and FastAPI</li>
+            <li>Collaborated with development teams using GitHub and Docker</li>
+            <li>Strengthened problem-solving and software development skills</li>
+          </ul>
+          <a class="cert-link" href="https://drive.google.com/file/d/1sGUUMwgd3ArzW5Yy6tB5-jE5kMQyru_q/view?usp=drive_link" target="_blank" rel="noopener">🏅 View Certificate →</a>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="glass tl-card">
+          <h3>🎓 Artificial Intelligence Training Program</h3>
+          <div class="meta">Corvit Systems · May 2025 – Jul 2025</div>
+          <ul>
+            <li>Completed intensive training in AI, Machine Learning, and Deep Learning</li>
+            <li>Built ML models using Python and Scikit-learn</li>
+            <li>Learned data preprocessing, model training, evaluation, and deployment</li>
+            <li>Gained practical experience in AI workflows and real-world problem-solving</li>
+            <li>Developed strong foundation in modern AI technologies and analytical thinking</li>
+          </ul>
+          <a class="cert-link" href="https://drive.google.com/file/d/1K4DLxWY3z11FB9OdvXRwjUGid4z1rP-8/view?usp=sharing" target="_blank" rel="noopener">🏅 View Certificate →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+    <p class="section-sub reveal">A selection of AI, ML and full-stack systems I've designed and shipped.</p>
+    <div class="filters reveal">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="ai">AI/ML</button>
+      <button class="chip" data-filter="cv">Computer Vision</button>
+      <button class="chip" data-filter="nlp">NLP</button>
+      <button class="chip" data-filter="fs">Full-Stack</button>
+    </div>
+    <div class="projects" id="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <article class="glass pcard reveal" data-cat="ai">
+        <!-- ADD: Screenshot/demo video for Interactive EDA Web App -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/1.png">
+            <img src="First project/2.png" alt="Slide 2">
+            <img src="First project/4.png" alt="Slide 3">
+            <img src="First project/7.png" alt="Slide 4">
+            <img src="First project/12.png" alt="Slide 5">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">AI/ML · Data Science</span>
+          <h3>Interactive EDA Web App</h3>
+          <p>No-code exploratory data analysis tool supporting CSV, Excel and pickle files. Cleaning, visualization, correlation analysis and automated profiling reports.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">ydata-profiling</span></div>
+        </div>
+        <div class="pactions">
+          <a class="demo" href="https://new-eda-app-tools.streamlit.app/" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="glass pcard reveal" data-cat="cv">
+        <!-- ADD: Screenshot/demo video for Brain Tumor Detection -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/Second/brain 2.png" alt="Slide 1">
+            <img src="First project/Second/Brain 3.png" alt="Slide 2">
+            <img src="First project/Second/Brain.png" alt="Slide 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">Computer Vision · Medical AI</span>
+          <h3>AI Brain Tumor Detection &amp; Segmentation</h3>
+          <p>MRI-based brain tumor detection using YOLO + SAM2 for precise segmentation. Batch processing with real-time visual annotations and confidence metrics.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">YOLO</span><span class="tag">SAM2</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="pactions">
+          <a class="demo" href="https://ai-power-detection-and-segmentation.streamlit.app/" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <!-- PROJECT 3 (Moved Heart Disease here) -->
+      <article class="glass pcard reveal" data-cat="ai">
+        <!-- ADD: Screenshot/demo video for Heart Disease App -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/Five/1.png" alt="Heart Disease Prediction 1">
+            <img src="First project/Five/2.png" alt="Heart Disease Prediction 2">
+            <img src="First project/Five/3.png" alt="Heart Disease Prediction 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">AI/ML · Healthcare</span>
+          <h3>Heart Disease Prediction App</h3>
+          <p>Random Forest-powered clinical risk predictor analyzing 13 medical parameters for early heart disease detection.</p>
+          <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">NumPy</span><span class="tag">Joblib</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="pactions">
+          <a class="demo" href="https://heart-disease-detection-new-app.streamlit.app/" target="_blank" rel="noopener"><i class="fa-solid fa-play"></i> Live Demo</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="glass pcard reveal" data-cat="cv ai">
+        <!-- ADD: Screenshot/demo video for Deepfake Detection -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/Fourth/2.png" alt="Deepfake Detection 1">
+            <img src="First project/Fourth/3.png" alt="Deepfake Detection 2">
+            <img src="First project/Fourth/4.png" alt="Deepfake Detection 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">Computer Vision · AI/ML</span>
+          <h3>Deepfake Image Detection App</h3>
+          <p>Binary classifier using fine-tuned ResNet50 to detect real vs. AI-generated/manipulated images with confidence scoring.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">ResNet50</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/Fake-image-Classification" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 5 -->
+      <!-- PROJECT 5 (Moved Geo Attendance here) -->
+      <article class="glass pcard reveal" data-cat="fs">
+        <div class="pmedia">
+          <iframe src="https://drive.google.com/file/d/1YLzzJuJIMUZ5znUKDJ_LyCT1-afrgE3x/preview" allow="autoplay"></iframe>
+        </div>
+        <div class="pbody">
+          <span class="badge">Full-Stack</span>
+          <h3>Geo Attendance Full-Stack System</h3>
+          <p>Location-verified employee attendance system preventing proxy attendance via real-time geolocation tracking.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">PostgreSQL</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/Aqeel.AI.portfolio.git" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i> View Project</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 6 -->
+      <article class="glass pcard reveal" data-cat="cv">
+        <!-- ADD: Screenshot/demo video for Object Detection -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/six/object detector 1.jpg" alt="Object Detection 1">
+            <img src="First project/six/object 2.jpg" alt="Object Detection 2">
+            <img src="First project/six/object 3.jpg" alt="Object Detection 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">Computer Vision</span>
+          <h3>AI Object Detection (Faster R-CNN)</h3>
+          <p>Real-time multi-object detection using pre-trained Faster R-CNN with bounding boxes, class labels and confidence scores.</p>
+          <div class="tags"><span class="tag">PyTorch</span><span class="tag">torchvision</span><span class="tag">Matplotlib</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/Object-Detection-app" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 7 -->
+      <article class="glass pcard reveal" data-cat="nlp">
+        <!-- ADD: Screenshot/demo video for Chat with PDFs -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/seven/chat pdf file 1.jpg" alt="Chat with PDF 1">
+            <img src="First project/seven/chat pdf file 2.jpg" alt="Chat with PDF 2">
+            <img src="First project/seven/chat pdf file.jpg" alt="Chat with PDF 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">NLP · RAG · GenAI</span>
+          <h3>Chat with Multiple PDFs</h3>
+          <p>RAG-based document Q&amp;A system enabling natural language chat with multiple PDFs using Google Gemini and FAISS vector search.</p>
+          <div class="tags"><span class="tag">LangChain</span><span class="tag">Gemini</span><span class="tag">FAISS</span><span class="tag">HuggingFace</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/chat_with_multiple_pdf_file" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 8 -->
+      <article class="glass pcard reveal" data-cat="nlp">
+        <!-- ADD: Screenshot/demo video for Bible Q&A -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/Eight/bible bot part 1.jpg" alt="Bible Bot 1">
+            <img src="First project/Eight/bible bot part 2.jpg" alt="Bible Bot 2">
+            <img src="First project/Eight/bible bot.jpg" alt="Bible Bot 3">
+          </div>
+          <button class="slider-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pbody">
+          <span class="badge">NLP · RAG</span>
+          <h3>AI Bible Q&amp;A Chatbot</h3>
+          <p>Conversational Bible assistant using RAG with Pinecone vector DB and Mistral LLM for scripture-grounded, context-aware answers.</p>
+          <div class="tags"><span class="tag">LangChain</span><span class="tag">Mistral</span><span class="tag">Pinecone</span><span class="tag">Streamlit</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/bible-bot" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 9 -->
+      <article class="glass pcard reveal" data-cat="fs">
+        <!-- ADD: Screenshot/demo video for Rent Splitter -->
+        <div class="pmedia">
+          <div class="slider-track">
+            <img src="First project/nine/calculator.webp" alt="House Rent Splitter">
+          </div>
+        </div>
+        <div class="pbody">
+          <span class="badge">Full-Stack · Utility</span>
+          <h3>House Rent Expense Splitter</h3>
+          <p>Flask web app for calculating and splitting monthly household expenses equally among multiple residents.</p>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">Python</span><span class="tag">HTML/CSS</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/Rent-Calculator" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+      <!-- PROJECT 10 -->
+      <article class="glass pcard reveal" data-cat="nlp">
+        <!-- ADD: Screenshot/demo video for Multilingual Voice Chatbot -->
+        <div class="pmedia">
+          <iframe src="https://drive.google.com/file/d/1a5K9cmHVbeJ34kvI87IEcC5tJkMhfcOc/preview" allow="autoplay"></iframe>
+        </div>
+        <div class="pbody">
+          <span class="badge">NLP · Voice AI · RAG</span>
+          <h3>Multilingual Voice &amp; RAG Chatbot</h3>
+          <p>Multimodal AI assistant supporting voice input in 5 languages (English, Urdu, French, Chinese, Arabic) with PDF-based RAG and TTS output.</p>
+          <div class="tags"><span class="tag">LangChain</span><span class="tag">Gemini</span><span class="tag">gTTS</span><span class="tag">FAISS</span></div>
+        </div>
+        <div class="pactions">
+          <a class="repo" href="https://github.com/Aqeelislam32/RAG-Urdu-Voice-bot.git" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title reveal">Technical <span>Skills</span></h2>
+    <p class="section-sub reveal">The toolbox I use to design, train and deploy intelligent systems.</p>
+    <div class="skill-grid">
+      <div class="glass skill-card reveal">
+        <h3><span class="ico"><i class="fa-solid fa-code"></i></span> Programming Languages</h3>
+        <div class="pills"><span class="pill">Python (Expert)</span><span class="pill">SQL (Intermediate)</span><span class="pill">JavaScript (Intermediate)</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="ico"><i class="fa-solid fa-robot"></i></span> AI &amp; Machine Learning</h3>
+        <div class="pills"><span class="pill">Machine Learning</span><span class="pill">Deep Learning</span><span class="pill">Computer Vision</span><span class="pill">NLP</span><span class="pill">RAG</span><span class="pill">Generative AI</span><span class="pill">LLMs</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="ico"><i class="fa-solid fa-cubes"></i></span> Frameworks &amp; Libraries</h3>
+        <div class="pills"><span class="pill">Scikit-learn</span><span class="pill">PyTorch</span><span class="pill">LangChain</span><span class="pill">Streamlit</span><span class="pill">FastAPI</span><span class="pill">Flask</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Matplotlib</span><span class="pill">OpenCV</span></div>
+      </div>
+      <div class="glass skill-card reveal">
+        <h3><span class="ico"><i class="fa-solid fa-database"></i></span> Databases &amp; Vector Stores</h3>
+        <div class="pills"><span class="pill">PostgreSQL</span><span class="pill">FAISS</span><span class="pill">Pinecone</span></div>
+      </div>
+      <div class="glass skill-card reveal" style="grid-column:1/-1">
+        <h3><span class="ico"><i class="fa-solid fa-screwdriver-wrench"></i></span> Tools &amp; Platforms</h3>
+        <div class="pills"><span class="pill">Git &amp; GitHub</span><span class="pill">Docker</span><span class="pill">VS Code</span><span class="pill">Jupyter Notebook</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="container">
+    <h2 class="section-title reveal"><span>Certifications</span></h2>
+    <p class="section-sub reveal">Verified credentials from industry-recognized programs.</p>
+    <div class="certs">
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-solid fa-robot"></i></div>
+        <h3>AI Agents Fundamentals</h3>
+        <div class="issuer">HuggingFace · LinkedIn</div>
+        <a class="view" href="https://www.linkedin.com/in/muhammad-aqeel-ai/details/certifications/" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-solid fa-link"></i></div>
+        <h3>LLM Agent Tools and Chains</h3>
+        <div class="issuer">LinkedIn Learning</div>
+        <a class="view" href="https://www.linkedin.com/posts/muhammad-aqeel-ai_llm-ai-certification-share-7255905595386421248-sFk_" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-solid fa-comments"></i></div>
+        <h3>LangChain: Chat with Your Data</h3>
+        <div class="issuer">DeepLearning.AI</div>
+        <a class="view" href="https://learn.deeplearning.ai/accomplishments/e5d5f212-b0e0-4da6-9b66-ecdbdb539504" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-solid fa-square-root-variable"></i></div>
+        <h3>Supervised Machine Learning</h3>
+        <div class="issuer">Coursera · Stanford</div>
+        <a class="view" href="https://www.coursera.org/account/accomplishments/verify/D9KUNQGW2MKS" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-brands fa-python"></i></div>
+        <h3>Python Programming Course</h3>
+        <div class="issuer">LearnEasy</div>
+        <a class="view" href="https://learneasy.pk/wp-content/uploads/2025/02/2222_19068.pdf" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal">
+        <div class="cico"><i class="fa-solid fa-briefcase"></i></div>
+        <h3>Diginatives AI Internship</h3>
+        <div class="issuer">Experience Letter</div>
+        <a class="view" href="https://drive.google.com/file/d/1sGUUMwgd3ArzW5Yy6tB5-jE5kMQyru_q/view?usp=drive_link" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+      <div class="glass cert reveal" style="grid-column:1/-1;max-width:420px;margin:10px auto 0">
+        <div class="cico"><i class="fa-solid fa-certificate"></i></div>
+        <h3>Artificial Intelligence Training Program</h3>
+        <div class="issuer">Corvit Systems · 2025</div>
+        <a class="view" href="https://drive.google.com/file/d/1K4DLxWY3z11FB9OdvXRwjUGid4z1rP-8/view?usp=sharing" target="_blank" rel="noopener">View Certificate →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title reveal">Get In <span>Touch</span></h2>
+    <p class="section-sub reveal">Open to opportunities, collaborations, and interesting AI projects.</p>
+    <div class="contact-grid">
+      <div class="cinfo reveal">
+        <a class="glass" href="mailto:aqeelislam3421@gmail.com">
+          <div class="cico"><i class="fa-solid fa-envelope"></i></div>
+          <div class="cmeta"><span class="lbl">Email</span><span class="val">aqeelislam3421@gmail.com</span></div>
+        </a>
+        <a class="glass" href="https://www.linkedin.com/in/muhammad-aqeel-ai/" target="_blank" rel="noopener">
+          <div class="cico"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div class="cmeta"><span class="lbl">LinkedIn</span><span class="val">muhammad-aqeel-ai</span></div>
+        </a>
+        <a class="glass" href="https://github.com/Aqeelislam32" target="_blank" rel="noopener">
+          <div class="cico"><i class="fa-brands fa-github"></i></div>
+          <div class="cmeta"><span class="lbl">GitHub</span><span class="val">Aqeelislam32</span></div>
+        </a>
+        <a class="glass" href="https://wa.me/923092051661" target="_blank" rel="noopener">
+          <div class="cico"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="cmeta"><span class="lbl">WhatsApp</span><span class="val">+92 309 2051661</span></div>
+        </a>
+      </div>
+      <form class="glass form reveal" id="contactForm" novalidate>
+        <input type="hidden" name="access_key" value="b02ec1d0-a69d-4e4a-ba4d-85d9c27fe07a">
+        <div class="field"><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@example.com"></div>
+        <div class="field"><label>Subject</label><input type="text" name="subject" required placeholder="What's this about?"></div>
+        <div class="field"><label>Message</label><textarea name="message" required placeholder="Tell me about your project..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo" style="font-size:22px">Aqeel.ai</div>
+    <div class="foot-social">
+      <a href="mailto:aqeelislam3421@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/muhammad-aqeel-ai/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://github.com/Aqeelislam32" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://wa.me/923092051661" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <div class="copyright">Designed &amp; Built by Aqeel © 2025</div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast">✓ Message sent successfully!</div>
+
+<script>
+/* Navbar scroll + mobile */
+const nav=document.getElementById('nav');
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>20);
+  document.getElementById('toTop').classList.toggle('show',window.scrollY>400);
+});
+burger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* Active link on scroll */
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+120;
+  sections.forEach(s=>{
+    if(y>=s.offsetTop && y<s.offsetTop+s.offsetHeight){
+      document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+s.id));
+    }
+  });
+});
+
+/* Typing animation */
+const roles=["AI Engineer","ML Engineer","Deep Learning Enthusiast","Full-Stack AI Builder"];
+const typedEl=document.getElementById('typed');
+let rI=0,cI=0,del=false;
+function tick(){
+  const cur=roles[rI];
+  typedEl.textContent=cur.substring(0,cI);
+  if(!del && cI<cur.length){cI++;setTimeout(tick,90);}
+  else if(del && cI>0){cI--;setTimeout(tick,40);}
+  else{del=!del;if(!del)rI=(rI+1)%roles.length;setTimeout(tick,del?1400:300);}
+}
+tick();
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Counter */
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,target=+el.dataset.count;let n=0;
+  const step=Math.max(1,Math.ceil(target/40));
+  const iv=setInterval(()=>{n+=step;if(n>=target){el.textContent=target+'+';clearInterval(iv);}else el.textContent=n;},35);
+  cio.unobserve(el);
+}),{threshold:.4});
+counters.forEach(c=>cio.observe(c));
+
+/* Project filters */
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');
+  const f=c.dataset.filter;
+  document.querySelectorAll('.pcard').forEach(card=>{
+    const cats=(card.dataset.cat||'').split(' ');
+    card.style.display=(f==='all'||cats.includes(f))?'flex':'none';
+  });
+}));
+
+/* Form */
+const form=document.getElementById('contactForm');
+const toast=document.getElementById('toast');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return;}
+
+  const formData = new FormData(form);
+  const object = Object.fromEntries(formData);
+  const json = JSON.stringify(object);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: json
+    });
+    
+    if (response.status === 200) {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+      form.reset();
+    }
+  } catch (error) {
+    console.log(error);
+    alert("Something went wrong!");
+  }
+});
+
+/* Back to top */
+document.getElementById('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* Particle / neural network background */
+const cv=document.getElementById('particles'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=[];const n=Math.min(80,Math.floor(W*H/18000));for(let i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});}
+resize();addEventListener('resize',resize);
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<pts.length;i++){
+    const p=pts[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fillStyle='rgba(0,212,255,.6)';ctx.fill();
+    for(let j=i+1;j<pts.length;j++){
+      const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){ctx.strokeStyle='rgba(123,47,247,'+(.18*(1-d/130))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* Slider Logic */
+document.querySelectorAll('.pcard').forEach(card => {
+  const track = card.querySelector('.slider-track');
+  const prev = card.querySelector('.slider-btn.prev');
+  const next = card.querySelector('.slider-btn.next');
+  if (!track || !prev || !next) return;
+  let idx = 0;
+  const slides = track.querySelectorAll('img');
+  const update = () => track.style.transform = `translateX(-${idx * 100}%)`;
+  next.onclick = (e) => { e.preventDefault(); idx = (idx + 1) % slides.length; update(); };
+  prev.onclick = (e) => { e.preventDefault(); idx = (idx - 1 + slides.length) % slides.length; update(); };
+});
+</script>
+</body>
+</html>
